@@ -1,6 +1,6 @@
 # Créditos dos retratos
 
-As imagens da tabela vêm do Wikimedia Commons, em versão reduzida (960 px de largura).
+As imagens da tabela vêm do Wikimedia Commons, em versão reduzida ou recortada.
 O bot as converte para preto e branco, recorta e aplica um degradê.
 
 | Arquivo | Crédito | Licença da foto |
@@ -8,6 +8,7 @@ O bot as converte para preto e branco, recorta e aplica um degradê.
 | `platao.png` | [© Marie-Lan Nguyen / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.png) | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
 | `socrates.jpg` | [Eric Gaba (Sting) / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg) | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
 | `aristoteles.jpg` | [Jastrow / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg) | Domínio público |
+| `diogenes.jpg` | [Jean-Léon Gérôme, *Diógenes*, 1860, Walters Art Museum](https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_Diogenes_-_Walters_37131.jpg) (recorte) | Domínio público |
 | `nietzsche.jpg` | [Friedrich Hartmann, c. 1875](https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg) | Domínio público |
 
 ## Origem e licença a conferir
