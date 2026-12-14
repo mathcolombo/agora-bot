@@ -1,7 +1,7 @@
 # Créditos dos retratos
 
 As imagens da tabela vêm do Wikimedia Commons, em versão reduzida ou recortada.
-O bot as converte para preto e branco, recorta e aplica um degradê.
+O bot as recorta e aplica um degradê.
 
 | Arquivo | Crédito | Licença da foto |
 | --- | --- | --- |

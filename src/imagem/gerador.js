@@ -1,12 +1,12 @@
 // Gera a imagem de citação. Não conhece o Discord: recebe dados, devolve um PNG.
 import { fileURLToPath } from 'node:url';
 import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas';
+import { extrairPaleta, PALETA_NEUTRA } from './paleta.js';
 
 const LARGURA = 1200;
 const ALTURA = 630;
 const LARGURA_RETRATO = 540;
 const MARGEM = 64;
-const FUNDO = '12, 12, 14';
 
 const FONTE_FRASE = { maxima: 64, minima: 24, entrelinha: 1.32 };
 const FONTE_AUTOR = { maxima: 34, minima: 18 };
@@ -39,44 +39,60 @@ export async function gerarImagem({ texto, autor, retrato }) {
   const canvas = createCanvas(LARGURA, ALTURA);
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = `rgb(${FUNDO})`;
+  const imagem = retrato && (await loadImage(retrato));
+  const paleta = imagem ? extrairPaleta(amostrarCores(imagem)) : PALETA_NEUTRA;
+
+  ctx.fillStyle = `rgb(${paleta.fundo})`;
   ctx.fillRect(0, 0, LARGURA, ALTURA);
 
-  if (retrato) desenharRetrato(ctx, await loadImage(retrato));
+  if (imagem) desenharRetrato(ctx, imagem, paleta.fundo);
 
   const inicio = retrato ? LARGURA_RETRATO : MARGEM * 2;
   const fim = LARGURA - (retrato ? MARGEM : MARGEM * 2);
-  desenharCitacao(ctx, { texto, autor, x: inicio, largura: fim - inicio });
+  desenharCitacao(ctx, { texto, autor, corAutor: paleta.autor, x: inicio, largura: fim - inicio });
 
   return canvas.encode('png');
 }
 
-function desenharRetrato(ctx, imagem) {
-  // Preenche a área inteira (como "object-fit: cover"), cortando mais embaixo do
-  // que em cima para preservar o rosto.
-  const escala = Math.max(LARGURA_RETRATO / imagem.width, ALTURA / imagem.height);
+/** Pixels de uma miniatura do trecho visível do retrato, suficientes para achar as cores. */
+function amostrarCores(imagem) {
+  const largura = LARGURA_RETRATO / 10;
+  const altura = ALTURA / 10;
+  const ctx = createCanvas(largura, altura).getContext('2d');
+  preencher(ctx, imagem, largura, altura);
+  return ctx.getImageData(0, 0, largura, altura).data;
+}
+
+/**
+ * Cobre a área inteira (como "object-fit: cover"), cortando mais embaixo do que em
+ * cima para preservar o rosto.
+ */
+function preencher(ctx, imagem, larguraArea, alturaArea) {
+  const escala = Math.max(larguraArea / imagem.width, alturaArea / imagem.height);
   const largura = imagem.width * escala;
   const altura = imagem.height * escala;
+  ctx.drawImage(imagem, (larguraArea - largura) / 2, (alturaArea - altura) * 0.2, largura, altura);
+}
 
+function desenharRetrato(ctx, imagem, fundo) {
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, LARGURA_RETRATO, ALTURA);
   ctx.clip();
-  ctx.filter = 'grayscale(1) contrast(1.1) brightness(0.9)';
-  ctx.drawImage(imagem, (LARGURA_RETRATO - largura) / 2, (ALTURA - altura) * 0.2, largura, altura);
+  preencher(ctx, imagem, LARGURA_RETRATO, ALTURA);
   ctx.restore();
 
   const lateral = ctx.createLinearGradient(0, 0, LARGURA_RETRATO, 0);
-  lateral.addColorStop(0, `rgba(${FUNDO}, 0.1)`);
-  lateral.addColorStop(0.45, `rgba(${FUNDO}, 0.25)`);
-  lateral.addColorStop(0.95, `rgba(${FUNDO}, 1)`);
-  lateral.addColorStop(1, `rgba(${FUNDO}, 1)`);
+  lateral.addColorStop(0, `rgba(${fundo}, 0.1)`);
+  lateral.addColorStop(0.45, `rgba(${fundo}, 0.25)`);
+  lateral.addColorStop(0.95, `rgba(${fundo}, 1)`);
+  lateral.addColorStop(1, `rgba(${fundo}, 1)`);
   ctx.fillStyle = lateral;
   // 1px a mais evita uma costura visível na borda do retrato.
   ctx.fillRect(0, 0, LARGURA_RETRATO + 1, ALTURA);
 }
 
-function desenharCitacao(ctx, { texto, autor, x, largura }) {
+function desenharCitacao(ctx, { texto, autor, corAutor, x, largura }) {
   const alturaMaxima = ALTURA - MARGEM * 2 - FONTE_AUTOR.maxima - ESPACO_AUTOR;
   const { linhas, tamanho } = ajustarFrase(ctx, `“${texto}”`, largura, alturaMaxima);
   const alturaLinha = tamanho * FONTE_FRASE.entrelinha;
@@ -93,7 +109,7 @@ function desenharCitacao(ctx, { texto, autor, x, largura }) {
   linhas.forEach((linha, i) => ctx.fillText(linha, centro, topo + alturaLinha * (i + 0.5)));
 
   const assinatura = ajustarAutor(ctx, autor, largura);
-  ctx.fillStyle = '#b9b2a3';
+  ctx.fillStyle = corAutor;
   ctx.fillText(assinatura, centro, topo + alturaFrase + ESPACO_AUTOR + FONTE_AUTOR.maxima / 2);
 }
 

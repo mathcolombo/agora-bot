@@ -25,12 +25,14 @@ Discord → index.js → commands/<feature>/<comando>.js → texto.js, pensadore
 | `texto.js` | Remove emojis e troca menções por nomes |
 | `pensadores.js` | Lê `pensadores.json`, sorteia e busca por nome |
 | `imagem/gerador.js` | Desenha a citação |
+| `imagem/paleta.js` | Escolhe as cores a partir do retrato |
 
 ## Gerador de imagem
 
 `gerarImagem({ texto, autor, retrato })` devolve um `Buffer` PNG de 1200x630.
 
 - `retrato` pode ser caminho, URL ou `Buffer`. Sem ele, a frase ocupa a imagem inteira.
+- O fundo e a assinatura usam o matiz dominante do trecho visível do retrato, com luminosidade fixa para a frase continuar legível.
 - A fonte da frase diminui de 64 até 24 px. Se ainda não couber, o texto é cortado com reticências.
 - As duas fontes são registradas com nomes de família diferentes. Com o mesmo nome, a itálica é usada também na frase.
 

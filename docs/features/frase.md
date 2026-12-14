@@ -20,4 +20,4 @@ Transforma um texto em imagem de citação, no estilo do antigo PhiloBot.
 
 ## Imagem
 
-Retrato em preto e branco à esquerda, com degradê escuro. Frase entre aspas à direita, em Playfair Display, e nome do autor embaixo, em itálico.
+Retrato colorido à esquerda, com degradê escuro. O fundo e a assinatura usam a cor dominante do retrato; em retratos sem cor, ficam neutros. Frase entre aspas à direita, em Playfair Display, e nome do autor embaixo, em itálico.
