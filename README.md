@@ -64,26 +64,12 @@ Crie `src/commands/<feature>/<comando>.js`. O arquivo é carregado sozinho e pre
 - `execute(interaction)`;
 - `autocomplete(interaction)`, se alguma opção usar autocomplete.
 
-## Estrutura
+## Documentação
 
-```
-src/
-  index.js               liga o bot e encaminha as interações
-  deploy-commands.js     registra os comandos no servidor
-  carregar-comandos.js   encontra os comandos em commands/
-  ambiente.js            confere as variáveis do .env
-  pensadores.js          lê, sorteia e busca pensadores
-  texto.js               troca menções e remove emojis
-  commands/frase/        /frase
-  imagem/gerador.js      desenha a imagem, sem depender do Discord
-scripts/testar-gerador.js
-assets/fontes/           Playfair Display
-assets/pensadores/       retratos e pensadores.json
-```
-
-### Próximo passo: "Eternizar frase"
-
-Será um comando de menu de contexto que transforma uma mensagem do servidor em citação. A base está pronta: o `index.js` já encaminha comandos de menu de contexto, `texto.js` limpa mensagens e `gerarImagem` aceita a URL de um avatar como `retrato` e encurta textos longos demais.
+- [Arquitetura](docs/arquitetura.md): como o código se organiza
+- [Decisões](docs/adr/): o que foi decidido e por quê
+- [Features](docs/features/): o que cada comando faz e o que vem a seguir
+- [CLAUDE.md](CLAUDE.md): instruções para o Claude Code
 
 ## Créditos
 
