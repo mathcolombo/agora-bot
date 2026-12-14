@@ -1,0 +1,6 @@
+[
+  { "nome": "Platão", "arquivo": "platao.png" },
+  { "nome": "Sócrates", "arquivo": "socrates.jpg" },
+  { "nome": "Aristóteles", "arquivo": "aristoteles.jpg" },
+  { "nome": "Friedrich Nietzsche", "arquivo": "nietzsche.jpg" }
+]

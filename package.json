@@ -1,0 +1,23 @@
+{
+  "name": "agora-bot",
+  "version": "1.0.0",
+  "description": "Ágora: bot de Discord para um servidor de amigos",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "deploy": "node --env-file=.env src/deploy-commands.js",
+    "teste:imagem": "node scripts/testar-gerador.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "discord.js": "^14.28.1"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "private": true
+}
