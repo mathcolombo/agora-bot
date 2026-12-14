@@ -1,6 +1,6 @@
 # Créditos dos retratos
 
-Todas as imagens vêm do Wikimedia Commons, em versão reduzida (960 px de largura).
+As imagens da tabela vêm do Wikimedia Commons, em versão reduzida (960 px de largura).
 O bot as converte para preto e branco, recorta e aplica um degradê.
 
 | Arquivo | Crédito | Licença da foto |
@@ -9,3 +9,46 @@ O bot as converte para preto e branco, recorta e aplica um degradê.
 | `socrates.jpg` | [Eric Gaba (Sting) / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg) | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
 | `aristoteles.jpg` | [Jastrow / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg) | Domínio público |
 | `nietzsche.jpg` | [Friedrich Hartmann, c. 1875](https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg) | Domínio público |
+
+## Origem e licença a conferir
+
+Adicionadas sem registro de autor, fonte ou licença:
+
+- `alan-turing.jpg`
+- `alexandre-o-grande.jpg`
+- `aristoteles-escola-de-atenas.jpg`
+- `buda.jpg`
+- `carlos-drummond-de-andrade.jpg`
+- `charlie-chaplin.jpg`
+- `che-guevara.jpg`
+- `dalai-lama.jpg`
+- `dilma-rousseff.jpg`
+- `fidel-castro.jpg`
+- `fiodor-dostoievski.jpg`
+- `frida-kahlo.jpg`
+- `immanuel-kant.jpg`
+- `isaac-newton.jpg`
+- `joao-amoedo.jpg`
+- `kim-jong-un.jpg`
+- `lenin.jpg`
+- `leonardo-da-vinci.jpg`
+- `lula.jpg`
+- `machado-de-assis.jpg`
+- `mao-tse-tung.jpg`
+- `nando-moura.jpg`
+- `neandertal.jpg`
+- `nicolas-maduro.jpg`
+- `nicolau-copernico.jpg`
+- `olavo-de-carvalho.jpg`
+- `oscar-niemeyer.jpg` (os metadados trazem "MONDADORI PORTFOLIO" como copyright)
+- `pele.jpg`
+- `pitagoras.jpg`
+- `platao-escola-de-atenas.jpg`
+- `presidente-lula.jpg`
+- `renato-russo.jpg`
+- `rene-descartes.jpg`
+- `sergio-moro.jpg`
+- `socrates-cicuta.jpg`
+- `stalin.jpg`
+- `veio-da-havan.jpg`
+- `william-shakespeare.jpg`

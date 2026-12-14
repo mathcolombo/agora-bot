@@ -54,7 +54,9 @@ Coloque a imagem em `assets/pensadores/` e acrescente uma linha ao `pensadores.j
 { "nome": "Simone de Beauvoir", "arquivo": "beauvoir.jpg" }
 ```
 
-Retratos na vertical, com o rosto no centro, funcionam melhor. O bot cuida do preto e branco, do corte e do degradê. Reinicie o bot para carregar a mudança.
+O nome do arquivo fica em minúsculas, sem acentos e com hífens. Para dar mais de um retrato à mesma pessoa, repita o `nome` com outro `arquivo`: o bot sorteia entre eles.
+
+Retratos na vertical, com o rosto no centro ou um pouco à esquerda e pelo menos 540x630 px, funcionam melhor. O bot cuida do preto e branco, do corte e do degradê. Reinicie o bot para carregar a mudança.
 
 ## Adicionar um comando
 

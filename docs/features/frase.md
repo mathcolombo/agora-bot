@@ -12,6 +12,7 @@ Transforma um texto em imagem de citação, no estilo do antigo PhiloBot.
 ## Comportamento
 
 - Sem autor, sorteia um pensador.
+- Quando a pessoa tem mais de um retrato, sorteia entre eles.
 - O autor é comparado sem diferenciar acentos e maiúsculas: "platao" encontra "Platão".
 - Com um autor fora da lista, a imagem sai sem retrato.
 - Menções de pessoas viram o nome delas no servidor, ou "alguém" se a pessoa não for encontrada.

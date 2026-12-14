@@ -22,6 +22,7 @@ npm start                                  # liga o bot
 - Texto vindo do Discord passa por `src/texto.js` antes de virar imagem.
 - Respostas que geram imagem usam `deferReply`. Avisos de erro ao usuário são efêmeros.
 - Variáveis novas entram também no `.env.example`, sem valor. Nunca leia nem mostre o `.env`.
+- Arquivos de retrato: minúsculas, sem acentos, separados por hífen (`alan-turing.jpg`).
 - Retratos novos entram em `pensadores.json` e em `CREDITOS.md`, com a licença da foto conferida na página do arquivo.
 - Commits: `tipo: o que foi feito`, por exemplo `feat: adiciona copiador de frases` ou `fix: corrige quebra de linha`.
 
