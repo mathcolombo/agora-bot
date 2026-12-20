@@ -29,6 +29,7 @@
   { "nome": "Nicolás Maduro", "arquivo": "nicolas-maduro.jpg" },
   { "nome": "Nicolau Copérnico", "arquivo": "nicolau-copernico.jpg" },
   { "nome": "Olavo de Carvalho", "arquivo": "olavo-de-carvalho.jpg" },
+  { "nome": "Olavo de Carvalho", "arquivo": "olavo-de-carvalho-caixao.webp" },
   { "nome": "Oscar Niemeyer", "arquivo": "oscar-niemeyer.jpg" },
   { "nome": "Pelé", "arquivo": "pele.jpg" },
   { "nome": "Pitágoras", "arquivo": "pitagoras.jpg" },
@@ -40,6 +41,7 @@
   { "nome": "Sócrates", "arquivo": "socrates.jpg" },
   { "nome": "Sócrates", "arquivo": "socrates-cicuta.jpg" },
   { "nome": "Stálin", "arquivo": "stalin.jpg" },
+  { "nome": "Stálin", "arquivo": "stalin-colher.webp" },
   { "nome": "Véio da Havan", "arquivo": "veio-da-havan.jpg" },
   { "nome": "William Shakespeare", "arquivo": "william-shakespeare.jpg" }
 ]

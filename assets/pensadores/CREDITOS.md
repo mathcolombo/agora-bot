@@ -41,6 +41,7 @@ Adicionadas sem registro de autor, fonte ou licença:
 - `nicolas-maduro.jpg`
 - `nicolau-copernico.jpg`
 - `olavo-de-carvalho.jpg`
+- `olavo-de-carvalho-caixao.webp` (os metadados apontam para as licenças da Dreamstime, banco de imagens pago; parece uma prévia com marca d'água)
 - `oscar-niemeyer.jpg` (os metadados trazem "MONDADORI PORTFOLIO" como copyright)
 - `pele.jpg`
 - `pitagoras.jpg`
@@ -51,5 +52,6 @@ Adicionadas sem registro de autor, fonte ou licença:
 - `sergio-moro.jpg`
 - `socrates-cicuta.jpg`
 - `stalin.jpg`
+- `stalin-colher.webp` (montagem sobre uma pintura)
 - `veio-da-havan.jpg`
 - `william-shakespeare.jpg`
