@@ -21,7 +21,8 @@ Discord → index.js → commands/<feature>/<comando>.js → texto.js, pensadore
 | `index.js` | Liga o bot, encaminha interações e trata erros |
 | `deploy-commands.js` | Substitui a lista de comandos do servidor pela do código |
 | `carregar-comandos.js` | Encontra e valida os comandos |
-| `ambiente.js` | Confere as variáveis obrigatórias do `.env` |
+| `ambiente.js` | Confere as variáveis de ambiente obrigatórias |
+| `saude.js` | Servidor HTTP de saúde, ligado só quando há `PORT` (ver [ADR 0004](adr/0004-hospedagem-no-render.md)) |
 | `texto.js` | Remove emojis e troca menções por nomes |
 | `pensadores.js` | Lê `pensadores.json`, sorteia e busca por nome |
 | `imagem/gerador.js` | Desenha a citação |
@@ -35,6 +36,10 @@ Discord → index.js → commands/<feature>/<comando>.js → texto.js, pensadore
 - O fundo e a assinatura usam o matiz dominante do trecho visível do retrato, com luminosidade fixa para a frase continuar legível.
 - A fonte da frase diminui de 64 até 24 px. Se ainda não couber, o texto é cortado com reticências.
 - As duas fontes são registradas com nomes de família diferentes. Com o mesmo nome, a itálica é usada também na frase.
+
+## Hospedagem
+
+Em produção o bot roda no Render a partir do `Dockerfile`. As variáveis vêm do painel, não do `.env`, e o `index.js` desliga o cliente com calma ao receber `SIGTERM`. Os motivos estão no [ADR 0004](adr/0004-hospedagem-no-render.md).
 
 ## Permissões no Discord
 

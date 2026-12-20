@@ -1,6 +1,7 @@
 import { Client, Events, GatewayIntentBits, MessageFlags } from 'discord.js';
 import { lerAmbiente } from './ambiente.js';
 import { carregarComandos } from './carregar-comandos.js';
+import { iniciarServidorDeSaude } from './saude.js';
 
 const { DISCORD_TOKEN } = lerAmbiente('DISCORD_TOKEN');
 const comandos = await carregarComandos();
@@ -37,6 +38,18 @@ async function avisarErro(interaction) {
   } catch (erro) {
     console.error('Também não deu para avisar do erro:', erro);
   }
+}
+
+const servidor = iniciarServidorDeSaude(client);
+
+// O Render manda SIGTERM antes de trocar de versão ou desligar o serviço.
+for (const sinal of ['SIGTERM', 'SIGINT']) {
+  process.once(sinal, async () => {
+    console.log(`Recebi ${sinal}, desligando.`);
+    servidor?.close();
+    await client.destroy();
+    process.exit(0);
+  });
 }
 
 await client.login(DISCORD_TOKEN);

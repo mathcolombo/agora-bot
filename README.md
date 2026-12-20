@@ -37,6 +37,27 @@ npm start
 
 Rode `npm run deploy` de novo só quando criar, apagar ou mudar a definição de um comando (nome, descrição, opções). Os comandos são registrados apenas no servidor do `GUILD_ID`.
 
+## Hospedar no Render
+
+O bot sobe pelo `Dockerfile`. No [Render](https://dashboard.render.com):
+
+1. **New → Web Service** e escolha este repositório. O Render detecta o `Dockerfile` e usa a linguagem **Docker**.
+2. Em **Instance Type**, escolha **Free**.
+3. Em **Environment Variables**, adicione `DISCORD_TOKEN`. `CLIENT_ID` e `GUILD_ID` não são usados pelo bot rodando, só pelo `npm run deploy`. Não crie `PORT`: o Render define sozinho.
+4. Em **Advanced**, coloque `/` em **Health Check Path**.
+5. Crie o serviço. O log deve mostrar `Ágora online como ...`.
+
+Os comandos continuam sendo registrados da sua máquina, com `npm run deploy`.
+
+No plano gratuito, o serviço dorme depois de 15 minutos sem requisições HTTP, e a conexão com o Discord não conta. Dormindo, o bot fica offline e os comandos falham. Para mantê-lo acordado, cadastre a URL do serviço (`https://<nome>.onrender.com`) em um monitor gratuito como o UptimeRobot ou o cron-job.org, chamando a cada 10 minutos. Um único serviço ligado o mês todo cabe nas horas gratuitas do Render.
+
+Para testar a imagem local:
+
+```bash
+docker build -t agora-bot .
+docker run --rm --env-file .env -e PORT=10000 -p 10000:10000 agora-bot
+```
+
 ## Testar a imagem sem o Discord
 
 ```bash
