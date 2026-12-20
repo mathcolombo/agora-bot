@@ -7,7 +7,7 @@ Comando de menu de contexto que transforma uma mensagem do servidor em citação
 ## O que já existe
 
 - `index.js` encaminha comandos de menu de contexto.
-- `texto.js` remove emojis e troca menções.
+- `texto.js` remove emojis do servidor e troca menções. Emojis comuns são desenhados pelo gerador.
 - `gerarImagem` aceita a URL de um avatar como `retrato` e corta textos longos demais.
 
 ## A decidir

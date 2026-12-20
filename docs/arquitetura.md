@@ -23,7 +23,7 @@ Discord → index.js → commands/<feature>/<comando>.js → texto.js, pensadore
 | `carregar-comandos.js` | Encontra e valida os comandos |
 | `ambiente.js` | Confere as variáveis de ambiente obrigatórias |
 | `saude.js` | Servidor HTTP de saúde, ligado só quando há `PORT` (ver [ADR 0004](adr/0004-hospedagem-no-render.md)) |
-| `texto.js` | Remove emojis e troca menções por nomes |
+| `texto.js` | Remove emojis do servidor e troca menções por nomes |
 | `pensadores.js` | Lê `pensadores.json`, sorteia e busca por nome |
 | `imagem/gerador.js` | Desenha a citação |
 | `imagem/paleta.js` | Escolhe as cores a partir do retrato |
@@ -36,6 +36,8 @@ Discord → index.js → commands/<feature>/<comando>.js → texto.js, pensadore
 - O fundo e a assinatura usam o matiz dominante do trecho visível do retrato, com luminosidade fixa para a frase continuar legível.
 - A fonte da frase diminui de 64 até 24 px. Se ainda não couber, o texto é cortado com reticências.
 - As duas fontes são registradas com nomes de família diferentes. Com o mesmo nome, a itálica é usada também na frase.
+- Emojis usam a Noto Color Emoji. O texto é medido e desenhado em pedaços, cada um com a sua fonte, para não depender da troca automática de fonte do canvas, que procura fontes do sistema. O container não tem nenhuma.
+- Quebras e cortes são feitos por grafema, para não partir emojis como 👍🏽 ou 🇧🇷.
 
 ## Hospedagem
 

@@ -1,7 +1,7 @@
 import { AttachmentBuilder, InteractionContextType, MessageFlags, SlashCommandBuilder } from 'discord.js';
 import { gerarImagem } from '../../imagem/gerador.js';
 import { buscarNomes, escolherPensador } from '../../pensadores.js';
-import { removerEmojis, trocarMencoes } from '../../texto.js';
+import { limparTexto, trocarMencoes } from '../../texto.js';
 
 export const data = new SlashCommandBuilder()
   .setName('frase')
@@ -24,12 +24,12 @@ export async function autocomplete(interaction) {
 }
 
 export async function execute(interaction) {
-  const texto = removerEmojis(interaction.options.getString('texto'));
-  const autor = removerEmojis(interaction.options.getString('autor') ?? '');
+  const texto = limparTexto(interaction.options.getString('texto'));
+  const autor = limparTexto(interaction.options.getString('autor') ?? '');
 
   if (!texto) {
     await interaction.reply({
-      content: 'Preciso de algum texto além de emojis para fazer a frase.',
+      content: 'Preciso de algum texto para fazer a frase. Emojis do servidor ainda não aparecem na imagem.',
       flags: MessageFlags.Ephemeral,
     });
     return;

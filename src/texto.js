@@ -1,17 +1,14 @@
 // Limpeza de textos vindos do Discord, para virarem imagem.
 
+// Emojis comuns ficam: o gerador os desenha com a fonte de emoji. Os do servidor
+// são imagens do Discord, que a fonte não tem, e por isso saem.
 const EMOJI_DO_SERVIDOR = /<a?:\w+:\d+>/g;
-const EMOJI = /\p{RGI_Emoji}/gv;
-// Sobras que não formam um emoji completo (um coração sem o seletor de variação,
-// por exemplo). ©, ® e ™ contam como pictogramas, mas são texto comum.
-const SOBRAS = /(?![©®™])\p{Extended_Pictographic}|[\p{Emoji_Modifier}\p{Regional_Indicator}‍️⃣]/gu;
 const MENCAO = /<@!?(\d+)>/g;
 
-export function removerEmojis(texto) {
+/** Tira os emojis do servidor e arruma os espaços que sobram. */
+export function limparTexto(texto) {
   return texto
     .replace(EMOJI_DO_SERVIDOR, '')
-    .replace(EMOJI, '')
-    .replace(SOBRAS, '')
     .replace(/[^\S\n]+/g, ' ')
     .replace(/ +([,.!?;:])/g, '$1')
     .trim();
@@ -29,7 +26,7 @@ export async function trocarMencoes(texto, guild) {
 async function buscarNome(guild, id) {
   try {
     const membro = await guild.members.fetch(id);
-    return removerEmojis(membro.displayName) || membro.user.username;
+    return limparTexto(membro.displayName) || membro.user.username;
   } catch {
     return 'alguém'; // Saiu do servidor ou o id não existe.
   }

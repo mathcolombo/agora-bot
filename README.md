@@ -6,7 +6,7 @@ Bot de Discord para um servidor privado de amigos. Por enquanto, ele faz uma coi
 
 | Opção | | |
 | --- | --- | --- |
-| `texto` | obrigatória | A frase, com até 280 caracteres. Menções viram o nome da pessoa e emojis são removidos. |
+| `texto` | obrigatória | A frase, com até 280 caracteres. Menções viram o nome da pessoa. Emojis comuns aparecem na imagem; os do servidor são removidos. |
 | `autor` | opcional | Quem assina. Vazio, sorteia um pensador. Com um nome fora da lista, a imagem sai sem retrato. |
 
 ## Configurar o bot no Discord
@@ -96,4 +96,4 @@ Crie `src/commands/<feature>/<comando>.js`. O arquivo é carregado sozinho e pre
 
 ## Créditos
 
-A fonte Playfair Display usa a licença [OFL](assets/fontes/OFL.txt). Os créditos dos retratos estão em [CREDITOS.md](assets/pensadores/CREDITOS.md).
+As fontes Playfair Display e Noto Color Emoji usam a licença OFL ([Playfair](assets/fontes/OFL.txt), [Noto](assets/fontes/OFL-NotoColorEmoji.txt)). Os créditos dos retratos estão em [CREDITOS.md](assets/pensadores/CREDITOS.md).

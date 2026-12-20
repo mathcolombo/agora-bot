@@ -12,13 +12,19 @@ const FONTE_FRASE = { maxima: 64, minima: 24, entrelinha: 1.32 };
 const FONTE_AUTOR = { maxima: 34, minima: 18 };
 const ESPACO_AUTOR = 36;
 
+// Texto é cortado por grafema, e não por código: 👍🏽 e 🇧🇷 têm mais de um.
+const GRAFEMAS = new Intl.Segmenter('pt-BR', { granularity: 'grapheme' });
+
 // Cada arquivo tem seu próprio nome: são fontes variáveis e, sob o mesmo nome, a
 // itálica é usada até quando se pede a normal.
 const FAMILIA_FRASE = 'Playfair Display Normal';
 const FAMILIA_AUTOR = 'Playfair Display Italica';
+// Reserva para o que a Playfair não tem: emojis coloridos.
+const FAMILIA_EMOJI = 'Noto Color Emoji';
 
 registrarFonte('PlayfairDisplay.ttf', FAMILIA_FRASE);
 registrarFonte('PlayfairDisplay-Italic.ttf', FAMILIA_AUTOR);
+registrarFonte('NotoColorEmoji.ttf', FAMILIA_EMOJI);
 
 function registrarFonte(arquivo, familia) {
   const caminho = fileURLToPath(new URL(`../../assets/fontes/${arquivo}`, import.meta.url));
@@ -94,62 +100,99 @@ function desenharRetrato(ctx, imagem, fundo) {
 
 function desenharCitacao(ctx, { texto, autor, corAutor, x, largura }) {
   const alturaMaxima = ALTURA - MARGEM * 2 - FONTE_AUTOR.maxima - ESPACO_AUTOR;
-  const { linhas, tamanho } = ajustarFrase(ctx, `“${texto}”`, largura, alturaMaxima);
-  const alturaLinha = tamanho * FONTE_FRASE.entrelinha;
+  const { linhas, fonte } = ajustarFrase(ctx, `“${texto}”`, largura, alturaMaxima);
+  const alturaLinha = fonte.tamanho * FONTE_FRASE.entrelinha;
   const alturaFrase = linhas.length * alturaLinha;
   const alturaBloco = alturaFrase + ESPACO_AUTOR + FONTE_AUTOR.maxima;
   const topo = (ALTURA - alturaBloco) / 2;
   const centro = x + largura / 2;
 
-  ctx.textAlign = 'center';
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
 
   ctx.fillStyle = '#f4f1ea';
-  ctx.font = fonteFrase(tamanho);
-  linhas.forEach((linha, i) => ctx.fillText(linha, centro, topo + alturaLinha * (i + 0.5)));
+  linhas.forEach((linha, i) => escrever(ctx, fonte, linha, centro, topo + alturaLinha * (i + 0.5)));
 
   const assinatura = ajustarAutor(ctx, autor, largura);
   ctx.fillStyle = corAutor;
-  ctx.fillText(assinatura, centro, topo + alturaFrase + ESPACO_AUTOR + FONTE_AUTOR.maxima / 2);
+  escrever(ctx, assinatura.fonte, assinatura.texto, centro, topo + alturaFrase + ESPACO_AUTOR + FONTE_AUTOR.maxima / 2);
 }
 
-const fonteFrase = (tamanho) => `${tamanho}px "${FAMILIA_FRASE}"`;
-const fonteAutor = (tamanho) => `${tamanho}px "${FAMILIA_AUTOR}"`;
+// Texto e emojis são medidos e desenhados em pedaços, cada um com a sua fonte.
+// Assim o resultado não depende da troca automática de fonte do canvas, que
+// procura fontes do sistema, e o container do Render não tem nenhuma.
+// ©, ® e ™ sem o seletor de emoji contam como pictogramas, mas são texto comum.
+const EMOJI = /^\p{RGI_Emoji}$|(?![©®™])\p{Extended_Pictographic}|\p{Regional_Indicator}/v;
+
+function pedacos(texto) {
+  const lista = [];
+  for (const { segment } of GRAFEMAS.segment(texto)) {
+    const emoji = EMOJI.test(segment);
+    const ultimo = lista.at(-1);
+    if (ultimo?.emoji === emoji) ultimo.texto += segment;
+    else lista.push({ texto: segment, emoji });
+  }
+  return lista;
+}
+
+function usarFonte(ctx, { tamanho, familia }, emoji) {
+  ctx.font = `${tamanho}px "${emoji ? FAMILIA_EMOJI : familia}"`;
+}
+
+function medir(ctx, fonte, texto) {
+  let largura = 0;
+  for (const { texto: trecho, emoji } of pedacos(texto)) {
+    usarFonte(ctx, fonte, emoji);
+    largura += ctx.measureText(trecho).width;
+  }
+  return largura;
+}
+
+/** Desenha o texto centrado em x. */
+function escrever(ctx, fonte, texto, x, y) {
+  let posicao = x - medir(ctx, fonte, texto) / 2;
+  for (const { texto: trecho, emoji } of pedacos(texto)) {
+    usarFonte(ctx, fonte, emoji);
+    ctx.fillText(trecho, posicao, y);
+    posicao += ctx.measureText(trecho).width;
+  }
+}
 
 /** Maior fonte em que a frase cabe. Se nem a mínima couber, corta com reticências. */
 function ajustarFrase(ctx, frase, largura, alturaMaxima) {
   let linhas;
   for (let tamanho = FONTE_FRASE.maxima; tamanho >= FONTE_FRASE.minima; tamanho -= 2) {
-    ctx.font = fonteFrase(tamanho);
-    linhas = quebrarLinhas(ctx, frase, largura);
-    if (linhas.length * tamanho * FONTE_FRASE.entrelinha <= alturaMaxima) return { linhas, tamanho };
+    const fonte = { tamanho, familia: FAMILIA_FRASE };
+    linhas = quebrarLinhas(ctx, fonte, frase, largura);
+    if (linhas.length * tamanho * FONTE_FRASE.entrelinha <= alturaMaxima) return { linhas, fonte };
   }
 
-  const tamanho = FONTE_FRASE.minima;
-  const maximoLinhas = Math.floor(alturaMaxima / (tamanho * FONTE_FRASE.entrelinha));
+  const fonte = { tamanho: FONTE_FRASE.minima, familia: FAMILIA_FRASE };
+  const maximoLinhas = Math.floor(alturaMaxima / (fonte.tamanho * FONTE_FRASE.entrelinha));
   linhas = linhas.slice(0, maximoLinhas);
-  linhas.push(cortar(ctx, linhas.pop(), largura, '…”'));
-  return { linhas, tamanho };
+  linhas.push(cortar(ctx, fonte, linhas.pop(), largura, '…”'));
+  return { linhas, fonte };
 }
 
-/** Define ctx.font e devolve o nome, cortado se não couber nem na menor fonte. */
+/** Maior fonte em que o nome cabe. Se nem a mínima couber, corta com reticências. */
 function ajustarAutor(ctx, autor, largura) {
-  const assinatura = `— ${autor}`;
+  const texto = `— ${autor}`;
   for (let tamanho = FONTE_AUTOR.maxima; tamanho >= FONTE_AUTOR.minima; tamanho -= 2) {
-    ctx.font = fonteAutor(tamanho);
-    if (ctx.measureText(assinatura).width <= largura) return assinatura;
+    const fonte = { tamanho, familia: FAMILIA_AUTOR };
+    if (medir(ctx, fonte, texto) <= largura) return { texto, fonte };
   }
-  return cortar(ctx, assinatura, largura, '…');
+  const fonte = { tamanho: FONTE_AUTOR.minima, familia: FAMILIA_AUTOR };
+  return { texto: cortar(ctx, fonte, texto, largura, '…'), fonte };
 }
 
-function cortar(ctx, texto, largura, sufixo) {
-  const letras = [...texto];
-  while (letras.length && ctx.measureText(letras.join('') + sufixo).width > largura) letras.pop();
+function cortar(ctx, fonte, texto, largura, sufixo) {
+  const letras = Array.from(GRAFEMAS.segment(texto), ({ segment }) => segment);
+  while (letras.length && medir(ctx, fonte, letras.join('') + sufixo) > largura) letras.pop();
   return letras.join('').trimEnd() + sufixo;
 }
 
-function quebrarLinhas(ctx, texto, largura) {
-  const cabe = (trecho) => ctx.measureText(trecho).width <= largura;
+function quebrarLinhas(ctx, fonte, texto, largura) {
+  const cabe = (trecho) => medir(ctx, fonte, trecho) <= largura;
   const linhas = [];
 
   for (const paragrafo of texto.split('\n')) {
@@ -162,8 +205,9 @@ function quebrarLinhas(ctx, texto, largura) {
       }
       if (linha) linhas.push(linha);
       linha = '';
-      // Palavra maior que a linha inteira (um link, "kkkkkk..."): quebra por letra.
-      for (const letra of palavra) {
+      // Palavra maior que a linha inteira (um link, "kkkkkk...", uma fila de emojis):
+      // quebra por letra.
+      for (const { segment: letra } of GRAFEMAS.segment(palavra)) {
         if (linha && !cabe(linha + letra)) {
           linhas.push(linha);
           linha = '';

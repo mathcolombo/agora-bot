@@ -18,6 +18,10 @@ const exemplos = texto
       longa: { texto: LONGA, autor: 'Friedrich Nietzsche' },
       'palavra-gigante': { texto: 'k'.repeat(280), autor: 'Aristóteles' },
       'cortada': { texto: `${LONGA}\n`.repeat(5), autor: 'Platão' },
+      'so-emojis': { texto: '🤔🍷', autor: 'Sócrates' },
+      'com-emojis': { texto: 'Hoje tem churrasco 🔥🥩 e ninguém sai cedo 👍🏽🇧🇷', autor: 'Platão 🏛️' },
+      'emojis-e-simbolos': { texto: 'A Ágora™ é marca® registrada © 2026 ❤️ 1️⃣', autor: 'Sócrates' },
+      'emojis-sem-espaco': { texto: '😂👍🏽🇧🇷👨‍👩‍👧'.repeat(30), autor: 'Aristóteles' },
       'sem-retrato': { texto: 'Amanhã eu começo.', autor: 'Um amigo com um nome bem comprido' },
     };
 
